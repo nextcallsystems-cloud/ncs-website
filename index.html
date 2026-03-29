@@ -444,12 +444,12 @@
     // Hero load animation
     const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     heroTl
-      .to('#hero-label',    { opacity: 1, y: 0, duration: 0.5, from: { y: 12 } })
-      .to('#hero-headline', { opacity: 1, y: 0, duration: 0.6, from: { y: 20 } }, '-=0.2')
-      .to('#hero-sub',      { opacity: 1, y: 0, duration: 0.5, from: { y: 16 } }, '-=0.3')
-      .to('#hero-ctas',     { opacity: 1, y: 0, duration: 0.5, from: { y: 16 } }, '-=0.2')
-      .to('#hero-trust',    { opacity: 1, duration: 0.4 }, '-=0.1')
-      .to('#hero-phone',    { opacity: 1, x: 0, duration: 0.7, ease: 'power2.out', from: { x: 40 } }, '-=0.6');
+      .fromTo('#hero-label',    { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 })
+      .fromTo('#hero-headline', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.2')
+      .fromTo('#hero-sub',      { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
+      .fromTo('#hero-ctas',     { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.2')
+      .fromTo('#hero-trust',    { opacity: 0 },        { opacity: 1, duration: 0.4 },        '-=0.1')
+      .fromTo('#hero-phone',    { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.7, ease: 'power2.out' }, '-=0.6');
 
     // Stats counter animation
     document.querySelectorAll('.stat-number').forEach(el => {
