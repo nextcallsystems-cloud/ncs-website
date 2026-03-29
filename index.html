@@ -359,7 +359,81 @@
     </div>
   </section>
 
-  <!-- FINAL CTA GOES HERE -->
+  <!-- ===== TRIAL SIGNUP FORM ===== -->
+  <section id="trial-form" class="py-24 px-6 bg-gray-50">
+    <div class="max-w-xl mx-auto" data-aos="fade-up">
+      <div class="text-center mb-10">
+        <p class="text-xs font-bold tracking-widest uppercase text-brand-green mb-3">Free Trial</p>
+        <h2 class="text-3xl font-black">Start recovering leads today.</h2>
+        <p class="text-gray-500 mt-3 text-sm">Fill this out. We'll set everything up within 24 hours. No credit card.</p>
+      </div>
+      <form action="https://formspree.io/f/xzdkekjd" method="POST" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wide">Your Name</label>
+          <input type="text" name="name" required placeholder="Mike Johnson"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wide">Business Phone Number</label>
+          <input type="tel" name="phone" required placeholder="+1 (555) 000-0000"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wide">Email Address</label>
+          <input type="email" name="email" required placeholder="mike@johnsonroofing.com"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent" />
+        </div>
+        <input type="hidden" name="_subject" value="New NCS Trial Signup!" />
+        <input type="text" name="_gotcha" style="display:none" />
+        <button type="submit"
+          class="w-full bg-brand-green hover:bg-brand-green-dark text-white font-black py-4 rounded-xl text-sm transition-colors shadow-lg shadow-emerald-200 mt-2">
+          Start My Free 2-Week Trial →
+        </button>
+        <p class="text-center text-xs text-gray-400">No credit card. No contracts. We'll reach out within a few hours to set everything up.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== NOTIFY ME FORM ===== -->
+  <section id="notify-form" class="py-16 px-6 bg-white border-t border-gray-100">
+    <div class="max-w-lg mx-auto text-center" data-aos="fade-up">
+      <p class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-3">Coming Soon</p>
+      <h3 class="text-xl font-black mb-2">Growth & Scale plans launching soon.</h3>
+      <p class="text-gray-500 text-sm mb-6">Drop your email and we'll notify you the moment they're available.</p>
+      <form action="https://formspree.io/f/xpqopoyl" method="POST" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+        <input type="email" name="email" required placeholder="your@email.com"
+          class="flex-1 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green" />
+        <input type="hidden" name="_subject" value="Growth/Scale Waitlist Signup" />
+        <input type="text" name="_gotcha" style="display:none" />
+        <button type="submit" class="bg-gray-800 hover:bg-gray-900 text-white font-bold px-6 py-3 rounded-xl text-sm transition-colors whitespace-nowrap">
+          Notify Me
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="bg-brand-dark py-24 px-6 text-center">
+    <div class="max-w-2xl mx-auto" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Stop leaving money on the table.</h2>
+      <p class="text-gray-400 text-lg mb-10">Try it free for 2 weeks. No credit card. We set it all up.</p>
+      <a href="#trial-form"
+         class="inline-block bg-brand-green hover:bg-brand-green-dark text-white font-black px-10 py-5 rounded-xl text-base transition-colors shadow-xl shadow-emerald-900/30">
+        Start My Free 2-Week Trial →
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-brand-dark border-t border-white/5 py-8 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+      <p class="font-black text-white">NextCall<span class="text-brand-green">Systems</span></p>
+      <p>© 2026 NextCallSystems · Sunrise, FL</p>
+      <a href="mailto:nextcallsystems@gmail.com" class="hover:text-gray-300 transition-colors">
+        nextcallsystems@gmail.com
+      </a>
+    </div>
+  </footer>
 
   <!-- AOS init + GSAP init -->
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
