@@ -89,12 +89,15 @@
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script>
     AOS.init({ duration: 700, once: true, offset: 60 });
+    gsap.registerPlugin(ScrollTrigger);
 
     // Nav scroll behavior
     const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 20);
-    });
+    if (navbar) {
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+      });
+    }
 
     // FAQ accordion
     document.querySelectorAll('.faq-item').forEach(item => {
@@ -104,9 +107,12 @@
     });
 
     // Mobile menu toggle
-    document.getElementById('menu-toggle').addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.toggle('open');
-    });
+    const menuToggle = document.getElementById('menu-toggle');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('open');
+      });
+    }
   </script>
 </body>
 </html>
