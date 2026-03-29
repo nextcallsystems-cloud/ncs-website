@@ -182,7 +182,25 @@
     </div>
   </section>
 
-  <!-- STATS GOES HERE -->
+  <!-- ===== STATS BAR ===== -->
+  <section class="bg-brand-green-light border-y border-emerald-100 py-12 px-6">
+    <div class="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
+      <div data-aos="fade-up" data-aos-delay="0">
+        <p class="text-4xl md:text-5xl font-black text-brand-green stat-number" data-target="10" data-suffix="s">0s</p>
+        <p class="text-sm text-gray-500 mt-1 font-medium">First text sent</p>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="100">
+        <p class="text-4xl md:text-5xl font-black text-brand-green stat-number" data-target="4" data-suffix="x">0x</p>
+        <p class="text-sm text-gray-500 mt-1 font-medium">Follow-up messages</p>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="200">
+        <p class="text-4xl md:text-5xl font-black text-brand-green stat-number" data-prefix="$" data-target="10" data-suffix="K">$0K</p>
+        <p class="text-sm text-gray-500 mt-1 font-medium">Avg job value recovered</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS GOES HERE -->
 
   <!-- AOS init + GSAP init -->
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
@@ -199,6 +217,28 @@
       .to('#hero-ctas',     { opacity: 1, y: 0, duration: 0.5, from: { y: 16 } }, '-=0.2')
       .to('#hero-trust',    { opacity: 1, duration: 0.4 }, '-=0.1')
       .to('#hero-phone',    { opacity: 1, x: 0, duration: 0.7, ease: 'power2.out', from: { x: 40 } }, '-=0.6');
+
+    // Stats counter animation
+    document.querySelectorAll('.stat-number').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const prefix = el.dataset.prefix || '';
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => {
+          gsap.to({ val: 0 }, {
+            val: target,
+            duration: 1.2,
+            ease: 'power2.out',
+            onUpdate: function() {
+              el.textContent = prefix + Math.round(this.targets()[0].val) + suffix;
+            }
+          });
+        }
+      });
+    });
 
     // Nav scroll behavior
     const navbar = document.getElementById('navbar');
